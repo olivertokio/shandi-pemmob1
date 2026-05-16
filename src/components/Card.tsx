@@ -3,19 +3,28 @@ import {
   View,
   StyleSheet,
   ViewStyle,
+  Text,
 } from 'react-native';
 
 interface CardProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  title?: string;
+  subtitle?: string;
+  backgroundColor?: string;
   style?: ViewStyle;
 }
 
 const Card: React.FC<CardProps> = ({
   children,
+  title,
+  subtitle,
+  backgroundColor = '#ffffff',
   style,
 }) => {
   return (
-    <View style={[styles.card, style]}>
+    <View style={[styles.card, { backgroundColor }, style]}>
+      {title && <Text style={styles.title}>{title}</Text>}
+      {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
       {children}
     </View>
   );
@@ -23,22 +32,33 @@ const Card: React.FC<CardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: 'white',
-    padding: 20,
+    width: '100%',
+    padding: 22,
     borderRadius: 14,
+    marginVertical: 12,
 
-    shadowColor: '#000',
+    shadowColor: '#0f172a',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 6,
     },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
 
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    elevation: 8,
+  },
 
-    elevation: 4,
+  title: {
+    color: '#0f172a',
+    fontSize: 20,
+    fontWeight: '800',
+    marginBottom: 6,
+  },
 
-    marginVertical: 10,
+  subtitle: {
+    color: '#64748b',
+    fontSize: 13,
+    marginBottom: 14,
   },
 });
 
